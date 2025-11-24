@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import javafx.scene.control.SpinnerValueFactory?>
+
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="view.javafx.controllers.CooperacionesController"
+            styleClass="main-container"
+            prefHeight="900" prefWidth="1400">
+    
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #F0FFF0; -fx-padding: 15;">
+            <Label text="Gestión de Cooperaciones" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #006400;"/>
+            <Label text="Registre y consulte las cooperaciones mensuales de los habitantes" style="-fx-font-size: 13; -fx-text-fill: #666;"/>
+        </VBox>
+    </top>
+    
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: #F0FFF0; -fx-background: #F0FFF0;">
+            <VBox spacing="20" 
+                  styleClass="main-container">
+    
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+
+                <!-- ==================== BÚSQUEDA DE HABITANTE ==================== -->
+                <VBox spacing="10" styleClass="card">
+                    <padding>
+                        <Insets top="15" right="15" bottom="15" left="15"/>
+                    </padding>
+
+                    <Label text="Selección de Habitante" styleClass="card-header"/>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Buscar:" styleClass="label-field"/>
+                        <TextField fx:id="searchField" 
+                                   promptText="Buscar por nombre o CURP..."
+                                   HBox.hgrow="ALWAYS"
+                                   styleClass="text-field"/>
+                        <Button fx:id="btnBuscar" 
+                                text="Buscar" 
+                                onAction="#buscarHabitante"
+                                styleClass="btn-primary">
+                            <graphic>
+                                <Label text="🔍"/>
+                            </graphic>
+                        </Button>
+                    </HBox>
+
+                    <TableView fx:id="tablaHabitantes" 
+                               prefHeight="250"
+                               minHeight="200"
+                               VBox.vgrow="ALWAYS"
+                               styleClass="modern-table">
+                        <columns>
+                            <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                            <TableColumn fx:id="colNombre" text="Nombre Completo" prefWidth="300"/>
+                            <TableColumn fx:id="colCurp" text="CURP" prefWidth="180"/>
+                        </columns>
+                    </TableView>
+
+                    <Label fx:id="lblHabitanteSeleccionado" 
+                           text="Seleccione un habitante para gestionar sus cooperaciones"
+                           styleClass="info-message"/>
+                </VBox>
+
+                <!-- ==================== PANEL PRINCIPAL ==================== -->
+                <HBox spacing="15" VBox.vgrow="ALWAYS">
+
+                    <!-- COLUMNA IZQUIERDA (RESUMEN + DETALLE) -->
+                    <VBox spacing="15" HBox.hgrow="ALWAYS">
+
+                        <!-- RESUMEN -->
+                        <VBox spacing="10" styleClass="card" prefWidth="380" minWidth="380">
+                            <padding>
+                                <Insets top="15" right="15" bottom="15" left="15"/>
+                            </padding>
+
+                            <Label text="Resumen General" styleClass="card-header"/>
+
+                            <TextArea fx:id="resumenArea"
+                                      editable="false"
+                                      wrapText="true"
+                                      styleClass="preview-area"
+                                      VBox.vgrow="ALWAYS"/>
+                        </VBox>
+
+                        <!-- TABLA BIMESTRES -->
+                        <VBox spacing="10" styleClass="card" prefHeight="440">
+                            <padding>
+                                <Insets top="15" right="15" bottom="15" left="15"/>
+                            </padding>
+
+                            <Label text="Detalle por Bimestre (0 de 1 = pendiente, 1 de 1 = pagado)" 
+                                   styleClass="card-header"/>
+
+                            <TableView fx:id="tablaBimestres" 
+                                       styleClass="modern-table"
+                                       VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="colAnio" text="Año" prefWidth="80"/>
+                                    <TableColumn fx:id="colBimestre" text="Bimestre" prefWidth="100"/>
+                                    <TableColumn fx:id="colCastillo" text="Castillo" prefWidth="80"/>
+                                    <TableColumn fx:id="colMusica" text="Música" prefWidth="80"/>
+                                    <TableColumn fx:id="colPaseo" text="Paseo" prefWidth="80"/>
+                                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="120"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+
+                    </VBox>
+
+                    <!-- FORMULARIO REGISTRO -->
+                    <VBox spacing="15" styleClass="card" prefWidth="420" minWidth="420">
+                        <padding>
+                            <Insets top="15" right="15" bottom="15" left="15"/>
+                        </padding>
+
+                        <Label text="Registro de Cooperaciones" styleClass="card-header"/>
+
+                        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                                    styleClass="preview-scroll">
+
+                            <VBox spacing="12">
+                                <padding>
+                                    <Insets top="5" right="5" bottom="5" left="5"/>
+                                </padding>
+
+                                <!-- TOGGLE DESCUENTO -->
+                                <CheckBox fx:id="chkDescuento" 
+                                          text="¿Madre soltera o estudiante? (50% descuento)"
+                                          styleClass="check-box"
+                                          onAction="#actualizarCalculos"/>
+
+                                <Separator/>
+
+                                <!-- TIPO -->
+                                <VBox spacing="5">
+                                    <Label text="Tipo:" styleClass="label-field"/>
+                                    <ComboBox fx:id="cmbTipo"
+                                              maxWidth="Infinity"
+                                              styleClass="combo-box"
+                                              onAction="#actualizarCalculos"/>
+                                </VBox>
+
+                                <!-- CANTIDAD -->
+                                <VBox spacing="5">
+                                    <Label text="Cantidad:" styleClass="label-field"/>
+                                    <Spinner fx:id="spnCantidad" 
+                                             editable="true"
+                                             maxWidth="Infinity"
+                                             styleClass="spinner">
+                                        <valueFactory>
+                                            <SpinnerValueFactory.IntegerSpinnerValueFactory 
+                                                min="1" max="50" initialValue="1"/>
+                                        </valueFactory>
+                                    </Spinner>
+                                </VBox>
+
+                                <!-- MONTO UNITARIO -->
+                                <VBox spacing="5">
+                                    <Label text="Monto c/u:" styleClass="label-field"/>
+                                    <Label fx:id="lblMontoUnitario" 
+                                           text="/$400.00"
+                                           styleClass="stat-value-success"
+                                           style="-fx-font-size: 14px;"/>
+                                </VBox>
+
+                                <!-- TOTAL -->
+                                <VBox spacing="5">
+                                    <Label text="Total a pagar:" styleClass="label-field"/>
+                                    <Label fx:id="lblMontoTotal" 
+                                           text="/$400.00"
+                                           styleClass="stat-value-danger"
+                                           style="-fx-font-size: 16px;"/>
+                                </VBox>
+
+                                <!-- FECHA -->
+                                <VBox spacing="5">
+                                    <Label text="Fecha de pago:" styleClass="label-field"/>
+                                    <DatePicker fx:id="dpFechaPago" 
+                                                maxWidth="Infinity"
+                                                styleClass="date-picker"/>
+                                </VBox>
+
+                                <!-- DESCRIPCIÓN -->
+                                <VBox fx:id="vboxDescripcion" 
+                                      spacing="5" 
+                                      visible="false" 
+                                      managed="false">
+                                    <Label text="Descripción:" styleClass="label-field"/>
+                                    <TextField fx:id="txtDescripcion" 
+                                               promptText="Descripción de la cooperación..."
+                                               styleClass="text-field"/>
+                                </VBox>
+
+                                <Separator/>
+
+                                <!-- INFO PAGO -->
+                                <VBox spacing="5">
+                                    <Label text="Información de Pago:" styleClass="label-field"/>
+                                    <TextArea fx:id="txtInfoPago"
+                                              text="Seleccione tipo y cantidad"
+                                              editable="false"
+                                              wrapText="true"
+                                              prefRowCount="4"
+                                              style="-fx-control-inner-background: #FFFACD; -fx-border-color: orange; -fx-border-width: 1; -fx-font-size: 11px;"/>
+                                </VBox>
+
+                                <Separator/>
+
+                                <!-- BOTONES -->
+                                <VBox spacing="10">
+                                    <Button fx:id="btnPagarTodo" 
+                                            text="Pagar Todo Pendiente"
+                                            maxWidth="Infinity"
+                                            disable="true"
+                                            onAction="#pagarTodoPendiente"
+                                            styleClass="btn-success">
+                                        <graphic>
+                                            <FontIcon iconLiteral="fas-check-double" iconSize="14"/>
+                                        </graphic>
+                                    </Button>
+
+                                    <Button fx:id="btnRegistrar" 
+                                            text="Registrar Pago"
+                                            maxWidth="Infinity"
+                                            disable="true"
+                                            onAction="#registrarPago"
+                                            styleClass="btn-primary">
+                                        <graphic>
+                                            <FontIcon iconLiteral="fas-save" iconSize="14"/>
+                                        </graphic>
+                                    </Button>
+                                </VBox>
+
+                            </VBox>
+
+                        </ScrollPane>
+
+                    </VBox>
+
+                </HBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

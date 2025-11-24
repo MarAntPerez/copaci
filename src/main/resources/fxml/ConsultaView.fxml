@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="view.javafx.controllers.ConsultaViewController"
+            styleClass="main-container"
+            prefHeight="900" prefWidth="1400">
+    
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #F0FFF0; -fx-padding: 15;">
+            <Label text="Consulta de Expedientes" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #006400;"/>
+            <Label text="Consulte el expediente completo de cualquier habitante" style="-fx-font-size: 13; -fx-text-fill: #666;"/>
+        </VBox>
+    </top>
+    
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: #F0FFF0; -fx-background: #F0FFF0;">
+            <VBox spacing="15" style="-fx-background-color: #F0FFF0; -fx-padding: 15;">
+                
+                <!-- BÚSQUEDA DE HABITANTE - AMPLIADA -->
+                <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #228B22; -fx-border-width: 2; -fx-border-radius: 5; -fx-background-radius: 5;">
+                    <Label text="Seleccionar Habitante" style="-fx-font-weight: bold; -fx-font-size: 15; -fx-text-fill: #006400;"/>
+                    
+                    <HBox spacing="10">
+                        <TextField fx:id="searchField" promptText="Buscar por nombre o CURP..." HBox.hgrow="ALWAYS" 
+                                   style="-fx-font-size: 13; -fx-pref-height: 35;"/>
+                        <Button fx:id="btnBuscar" text="🔍 Buscar" onAction="#buscarHabitantes" 
+                                style="-fx-font-size: 13; -fx-pref-height: 35; -fx-pref-width: 110;"/>
+                        <Button fx:id="btnConsultar" text="📋 Consultar" onAction="#consultarExpediente" 
+                                style="-fx-font-size: 13; -fx-pref-height: 35; -fx-pref-width: 130; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;" 
+                                disable="true"/>
+                        <Button fx:id="btnGenerarPDF" text="📄 Generar PDF" onAction="#generarYAbrirPDF" 
+                                style="-fx-font-size: 13; -fx-pref-height: 35; -fx-pref-width: 140; -fx-background-color: #DC143C; -fx-text-fill: white; -fx-font-weight: bold;" 
+                                disable="true"/>
+                    </HBox>
+                    
+                    <!-- TABLA AMPLIADA -->
+                    <TableView fx:id="tablaHabitantes" prefHeight="250" style="-fx-font-size: 13;">
+                        <columns>
+                            <TableColumn fx:id="colId" text="ID" prefWidth="60" style="-fx-alignment: CENTER;"/>
+                            <TableColumn fx:id="colNombre" text="Nombre Completo" prefWidth="400"/>
+                            <TableColumn fx:id="colCurp" text="CURP" prefWidth="200"/>
+                            <TableColumn fx:id="colEdad" text="Edad" prefWidth="80" style="-fx-alignment: CENTER;"/>
+                        </columns>
+                    </TableView>
+                    
+                    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 5 0 0 0;">
+                        <Label text="Seleccionado:" style="-fx-font-weight: bold; -fx-font-size: 13;"/>
+                        <Label fx:id="lblSeleccionado" text="Ninguno" style="-fx-text-fill: #666; -fx-font-size: 13;"/>
+                    </HBox>
+                </VBox>
+                
+                <!-- CONTENEDOR DEL EXPEDIENTE -->
+                <VBox fx:id="expedienteContainer" spacing="15">
+                    
+                    <!-- DATOS PERSONALES -->
+                    <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #228B22; -fx-border-width: 2; -fx-border-radius: 5; -fx-background-radius: 5;">
+                        <Label text="👤 Datos Personales" style="-fx-font-weight: bold; -fx-font-size: 15; -fx-text-fill: #006400;"/>
+                        <Separator/>
+                        <GridPane fx:id="datosPersonalesGrid" hgap="15" vgap="12" style="-fx-padding: 10;">
+                            <!-- El contenido se genera dinámicamente en el controlador -->
+                        </GridPane>
+                    </VBox>
+                    
+                    <!-- TABPANE PARA COOPERACIONES, FAENAS Y DONACIONES -->
+                    <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #228B22; -fx-border-width: 2; -fx-border-radius: 5; -fx-background-radius: 5;">
+                        <Label text="📊 Historial de Contribuciones" style="-fx-font-weight: bold; -fx-font-size: 15; -fx-text-fill: #006400;"/>
+                        <Separator/>
+                        
+                        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE" style="-fx-padding: 5;">
+                            
+                            <!-- TAB COOPERACIONES -->
+                            <Tab text="💰 Cooperaciones">
+                                <VBox spacing="12" style="-fx-padding: 15;">
+                                    <!-- Resumen -->
+                                    <VBox spacing="5" style="-fx-background-color: #F5F5F5; -fx-padding: 12; -fx-border-color: #CCCCCC; -fx-border-width: 1; -fx-border-radius: 3; -fx-background-radius: 3;">
+                                        <Label text="📈 Resumen General" style="-fx-font-weight: bold; -fx-font-size: 13; -fx-text-fill: #006400;"/>
+                                        <TextArea fx:id="resumenCooperaciones" editable="false" wrapText="true" prefHeight="100"
+                                                 style="-fx-font-family: monospaced; -fx-font-size: 11; -fx-background-color: white;"/>
+                                    </VBox>
+                                    
+                                    <!-- Tabla -->
+                                    <TableView fx:id="tablaCooperaciones" prefHeight="350" style="-fx-font-size: 12;">
+                                        <columns>
+                                            <TableColumn fx:id="colCoopAnio" text="Año" prefWidth="80" style="-fx-alignment: CENTER;"/>
+                                            <TableColumn fx:id="colCoopBimestre" text="Bimestre" prefWidth="100" style="-fx-alignment: CENTER;"/>
+                                            <TableColumn fx:id="colCoopCastillo" text="Castillo ($)" prefWidth="100" style="-fx-alignment: CENTER_RIGHT;"/>
+                                            <TableColumn fx:id="colCoopMusica" text="Música ($)" prefWidth="100" style="-fx-alignment: CENTER_RIGHT;"/>
+                                            <TableColumn fx:id="colCoopPaseo" text="Paseo ($)" prefWidth="100" style="-fx-alignment: CENTER_RIGHT;"/>
+                                            <TableColumn fx:id="colCoopEstado" text="Estado" prefWidth="150"/>
+                                        </columns>
+                                    </TableView>
+                                </VBox>
+                            </Tab>
+                            
+                            <!-- TAB FAENAS -->
+                            <Tab text="🔨 Faenas">
+                                <VBox spacing="12" style="-fx-padding: 15;">
+                                    <!-- Resumen -->
+                                    <VBox spacing="5" style="-fx-background-color: #F5F5F5; -fx-padding: 12; -fx-border-color: #CCCCCC; -fx-border-width: 1; -fx-border-radius: 3; -fx-background-radius: 3;">
+                                        <Label text="📈 Resumen General" style="-fx-font-weight: bold; -fx-font-size: 13; -fx-text-fill: #006400;"/>
+                                        <TextArea fx:id="resumenFaenas" editable="false" wrapText="true" prefHeight="100"
+                                                 style="-fx-font-family: monospaced; -fx-font-size: 11; -fx-background-color: white;"/>
+                                    </VBox>
+                                    
+                                    <!-- Tabla -->
+                                    <TableView fx:id="tablaFaenas" prefHeight="350" style="-fx-font-size: 12;">
+                                        <columns>
+                                            <TableColumn fx:id="colFaenaAnio" text="Año" prefWidth="60" style="-fx-alignment: CENTER;"/>
+                                            <TableColumn fx:id="colFaenaMes" text="Mes" prefWidth="90"/>
+                                            <TableColumn fx:id="colFaenaNombre" text="Nombre" prefWidth="140"/>
+                                            <TableColumn fx:id="colFaenaDescripcion" text="Descripción" prefWidth="220"/>
+                                            <TableColumn fx:id="colFaenaFecha" text="Fecha" prefWidth="100" style="-fx-alignment: CENTER;"/>
+                                            <TableColumn fx:id="colFaenaHoras" text="Horas" prefWidth="70" style="-fx-alignment: CENTER;"/>
+                                            <TableColumn fx:id="colFaenaCuota" text="Cuota ($)" prefWidth="80" style="-fx-alignment: CENTER_RIGHT;"/>
+                                            <TableColumn fx:id="colFaenaEstado" text="Estado" prefWidth="120"/>
+                                        </columns>
+                                    </TableView>
+                                </VBox>
+                            </Tab>
+                            
+                            <!-- TAB DONACIONES -->
+                            <Tab text="🎁 Donaciones">
+                                <VBox spacing="12" style="-fx-padding: 15;">
+                                    <!-- Resumen -->
+                                    <VBox spacing="5" style="-fx-background-color: #F5F5F5; -fx-padding: 12; -fx-border-color: #CCCCCC; -fx-border-width: 1; -fx-border-radius: 3; -fx-background-radius: 3;">
+                                        <Label text="📈 Resumen General" style="-fx-font-weight: bold; -fx-font-size: 13; -fx-text-fill: #006400;"/>
+                                        <TextArea fx:id="resumenDonaciones" editable="false" wrapText="true" prefHeight="100"
+                                                 style="-fx-font-family: monospaced; -fx-font-size: 11; -fx-background-color: white;"/>
+                                    </VBox>
+                                    
+                                    <!-- Tabla -->
+                                    <TableView fx:id="tablaDonaciones" prefHeight="350" style="-fx-font-size: 12;">
+                                        <columns>
+                                            <TableColumn fx:id="colDonacionId" text="ID" prefWidth="60" style="-fx-alignment: CENTER;"/>
+                                            <TableColumn fx:id="colDonacionFecha" text="Fecha" prefWidth="120" style="-fx-alignment: CENTER;"/>
+                                            <TableColumn fx:id="colDonacionDescripcion" text="Descripción" prefWidth="500"/>
+                                            <TableColumn fx:id="colDonacionMonto" text="Monto ($)" prefWidth="120" style="-fx-alignment: CENTER_RIGHT;"/>
+                                        </columns>
+                                    </TableView>
+                                </VBox>
+                            </Tab>
+                        </TabPane>
+                    </VBox>
+                </VBox>
+                
+                <!-- Espaciado final para mejor scroll -->
+                <VBox prefHeight="20"/>
+                
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

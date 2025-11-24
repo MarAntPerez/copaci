@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="view.javafx.controllers.DonacionesViewController"
+            styleClass="main-container"
+            prefHeight="900" prefWidth="1400">
+    
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #F0FFF0; -fx-padding: 15;">
+            <Label text="Gestión de Donaciones" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #006400;"/>
+            <Label text="Registre y consulte las donaciones voluntarias de los habitantes" style="-fx-font-size: 13; -fx-text-fill: #666;"/>
+        </VBox>
+    </top>
+    
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: #F0FFF0; -fx-background: #F0FFF0;">
+            <VBox spacing="15" style="-fx-background-color: #F0FFF0; -fx-padding: 15;">
+                
+                <!-- BÚSQUEDA DE HABITANTE - AMPLIADA -->
+                <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #228B22; -fx-border-width: 2; -fx-border-radius: 5; -fx-background-radius: 5;">
+                    <Label text="Seleccionar Habitante" style="-fx-font-weight: bold; -fx-font-size: 15; -fx-text-fill: #006400;"/>
+                    <HBox spacing="10">
+                        <TextField fx:id="searchField" promptText="Buscar por nombre o CURP..." HBox.hgrow="ALWAYS" 
+                                   style="-fx-font-size: 13; -fx-pref-height: 35;"/>
+                        <Button fx:id="btnBuscar" text="🔍 Buscar" onAction="#buscarHabitantes" 
+                                style="-fx-font-size: 13; -fx-pref-height: 35; -fx-pref-width: 100;"/>
+                    </HBox>
+                    
+                    <!-- TABLA AMPLIADA -->
+                    <TableView fx:id="tablaHabitantes" prefHeight="250" style="-fx-font-size: 13;">
+                        <columns>
+                            <TableColumn fx:id="colId" text="ID" prefWidth="60" style="-fx-alignment: CENTER;"/>
+                            <TableColumn fx:id="colNombre" text="Nombre Completo" prefWidth="400"/>
+                            <TableColumn fx:id="colCurp" text="CURP" prefWidth="200"/>
+                        </columns>
+                    </TableView>
+                    
+                    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 5 0 0 0;">
+                        <Label text="Seleccionado:" style="-fx-font-weight: bold; -fx-font-size: 13;"/>
+                        <Label fx:id="lblSeleccionado" text="Ninguno" style="-fx-text-fill: #666; -fx-font-size: 13;"/>
+                    </HBox>
+                </VBox>
+                
+                <!-- PANEL PRINCIPAL -->
+                <HBox spacing="15">
+                    
+                    <!-- PANEL IZQUIERDO: RESUMEN E HISTORIAL -->
+                    <VBox spacing="15" HBox.hgrow="ALWAYS" prefWidth="750">
+                        
+                        <!-- RESUMEN DE DONACIONES -->
+                        <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #228B22; -fx-border-width: 2; -fx-border-radius: 5; -fx-background-radius: 5;">
+                            <Label text="📊 Resumen de Donaciones" style="-fx-font-weight: bold; -fx-font-size: 15; -fx-text-fill: #006400;"/>
+                            <TextArea fx:id="resumenArea" editable="false" wrapText="true" prefHeight="140"
+                                      style="-fx-font-family: monospaced; -fx-font-size: 12; -fx-background-color: #F5F5F5; -fx-border-color: #CCCCCC; -fx-border-width: 1; -fx-border-radius: 3;"/>
+                        </VBox>
+                        
+                        <!-- HISTORIAL DE DONACIONES -->
+                        <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #228B22; -fx-border-width: 2; -fx-border-radius: 5; -fx-background-radius: 5;" VBox.vgrow="ALWAYS">
+                            <Label text="📋 Historial de Donaciones" style="-fx-font-weight: bold; -fx-font-size: 15; -fx-text-fill: #006400;"/>
+                            <TableView fx:id="tablaDonaciones" prefHeight="400" style="-fx-font-size: 12;">
+                                <columns>
+                                    <TableColumn fx:id="colIdDonacion" text="ID" prefWidth="60" style="-fx-alignment: CENTER;"/>
+                                    <TableColumn fx:id="colFecha" text="Fecha" prefWidth="120" style="-fx-alignment: CENTER;"/>
+                                    <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="380"/>
+                                    <TableColumn fx:id="colMonto" text="Monto ($)" prefWidth="120" style="-fx-alignment: CENTER_RIGHT;"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </VBox>
+                    
+                    <!-- FORMULARIO DE REGISTRO -->
+                    <VBox spacing="15" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #228B22; -fx-border-width: 2; -fx-border-radius: 5; -fx-background-radius: 5;" prefWidth="450">
+                        <Label text="📝 Registrar Nueva Donación" style="-fx-font-weight: bold; -fx-font-size: 15; -fx-text-fill: #006400;"/>
+                        
+                        <Separator/>
+                        
+                        <VBox spacing="5">
+                            <Label text="Descripción:" style="-fx-font-weight: bold; -fx-font-size: 13;"/>
+                            <TextArea fx:id="descripcionArea" prefHeight="120" wrapText="true" 
+                                      promptText="Describa el motivo de la donación (ej: Apoyo para eventos comunitarios, Mejora de áreas verdes, etc.)" 
+                                      style="-fx-font-size: 12; -fx-border-color: #CCCCCC; -fx-border-width: 1; -fx-border-radius: 3;"/>
+                        </VBox>
+                        
+                        <Separator/>
+                        
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Monto ($):" minWidth="140" style="-fx-font-weight: bold; -fx-font-size: 13;"/>
+                            <TextField fx:id="montoField" prefWidth="200" promptText="0.00" 
+                                       style="-fx-font-size: 13; -fx-pref-height: 35;"/>
+                        </HBox>
+                        
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Fecha de Donación:" minWidth="140" style="-fx-font-weight: bold; -fx-font-size: 13;"/>
+                            <DatePicker fx:id="fechaPicker" prefWidth="200" style="-fx-font-size: 12;"/>
+                        </HBox>
+                        
+                        <Separator/>
+                        
+                        <!-- INFORMACIÓN IMPORTANTE -->
+                        <VBox spacing="8" style="-fx-background-color: #FFF9E6; -fx-padding: 12; -fx-border-color: #FFD700; -fx-border-width: 2; -fx-border-radius: 5; -fx-background-radius: 5;">
+                            <Label text="ℹ️ Información Importante" style="-fx-font-weight: bold; -fx-font-size: 13; -fx-text-fill: #856404;"/>
+                            <Label text="• Las donaciones son contribuciones voluntarias" wrapText="true" 
+                                   style="-fx-font-size: 11; -fx-text-fill: #856404;"/>
+                            <Label text="• No son obligatorias ni tienen monto mínimo" wrapText="true" 
+                                   style="-fx-font-size: 11; -fx-text-fill: #856404;"/>
+                            <Label text="• Apoyan el desarrollo de la comunidad" wrapText="true" 
+                                   style="-fx-font-size: 11; -fx-text-fill: #856404;"/>
+                            <Label text="• Se registran para transparencia financiera" wrapText="true" 
+                                   style="-fx-font-size: 11; -fx-text-fill: #856404;"/>
+                        </VBox>
+                        
+                        <Separator/>
+                        
+                        <!-- BOTÓN DE REGISTRO -->
+                        <VBox alignment="CENTER" style="-fx-padding: 10 0 0 0;">
+                            <Button fx:id="btnRegistrar" text="✅ Registrar Donación" onAction="#registrarDonacion" 
+                                    maxWidth="Infinity" disable="true" prefHeight="45"
+                                    style="-fx-font-size: 14; -fx-font-weight: bold; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                        </VBox>
+                        
+                        <!-- Espaciador para mejor distribución -->
+                        <Region VBox.vgrow="ALWAYS"/>
+                    </VBox>
+                </HBox>
+                
+                <!-- Espaciado final para mejor scroll -->
+                <VBox prefHeight="20"/>
+                
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

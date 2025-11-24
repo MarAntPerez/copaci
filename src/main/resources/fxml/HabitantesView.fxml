@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="view.javafx.controllers.HabitantesViewController"
+      spacing="0" style="-fx-background-color: #F0FFF0;">
+    
+    <!-- TabPane para separar Registro y Búsqueda -->
+    <TabPane VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE">
+        
+        <!-- ==================== TAB 1: REGISTRO DE HABITANTES ==================== -->
+        <Tab text="Registrar Habitante">
+            <ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background-color: #F0FFF0;">
+                <VBox spacing="20" style="-fx-background-color: #F0FFF0;">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    
+                    <!-- Formulario de Registro -->
+                    <VBox styleClass="card" spacing="20">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        
+                        <Label text="Datos del Habitante" styleClass="card-header"/>
+                        
+                        <GridPane hgap="15" vgap="15">
+                            
+                            <!-- COLUMNA 1 -->
+                            
+                            <!-- Fila 1: Nombre -->
+                            <Label text="Nombre(s):" styleClass="label-field" 
+                                   GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                            <TextField fx:id="txtNombre" promptText="Nombre(s)" styleClass="text-field"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                            
+                            <!-- Fila 2: Apellido Paterno -->
+                            <Label text="Apellido Paterno:" styleClass="label-field"
+                                   GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                            <TextField fx:id="txtPaterno" promptText="Apellido Paterno" styleClass="text-field"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                            
+                            <!-- Fila 3: Apellido Materno -->
+                            <Label text="Apellido Materno:" styleClass="label-field"
+                                   GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                            <TextField fx:id="txtMaterno" promptText="Apellido Materno" styleClass="text-field"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                            
+                            <!-- Fila 4: CURP -->
+                            <Label text="CURP:" styleClass="label-field"
+                                   GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                            <TextField fx:id="txtCurp" promptText="18 caracteres" styleClass="text-field"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                            
+                            <!-- Fila 5: Sexo -->
+                            <Label text="Sexo:" styleClass="label-field"
+                                   GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                            <HBox spacing="15" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                                <RadioButton fx:id="radioHombre" text="Hombre">
+                                    <toggleGroup>
+                                        <ToggleGroup fx:id="grupoSexo"/>
+                                    </toggleGroup>
+                                </RadioButton>
+                                <RadioButton fx:id="radioMujer" text="Mujer" toggleGroup="$grupoSexo"/>
+                            </HBox>
+                            
+                            <!-- Fila 6: División y Manzana -->
+                            <Label text="División:" styleClass="label-field"
+                                   GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                            <HBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                                <TextField fx:id="txtDivision" promptText="División" styleClass="text-field"
+                                           prefWidth="100"/>
+                                <Label text="Manzana:" styleClass="label-field"/>
+                                <TextField fx:id="txtManzana" promptText="Manzana" styleClass="text-field"
+                                           prefWidth="100"/>
+                            </HBox>
+                            
+                            <!-- Fila 7: Teléfono -->
+                            <Label text="Teléfono:" styleClass="label-field"
+                                   GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                            <TextField fx:id="txtTelefono" promptText="10 dígitos" styleClass="text-field"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+                            
+                            <!-- COLUMNA 2 -->
+                            
+                            <!-- Fila 1: Fecha de Nacimiento -->
+                            <Label text="Fecha de Nacimiento:" styleClass="label-field"
+                                   GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                            <DatePicker fx:id="dateFechaNacimiento" promptText="dd/mm/aaaa" styleClass="date-picker"
+                                        GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+                            
+                            <!-- Fila 2: Lugar de Nacimiento -->
+                            <Label text="Lugar de Nacimiento:" styleClass="label-field"
+                                   GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                            <TextField fx:id="txtLugarNacimiento" promptText="Ciudad, Estado" styleClass="text-field"
+                                       GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+                            
+                            <!-- Fila 3: Originario de Amalaya -->
+                            <Label text="Originario de Amalaya:" styleClass="label-field"
+                                   GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                            <HBox spacing="15" GridPane.columnIndex="3" GridPane.rowIndex="2">
+                                <RadioButton fx:id="radioOriginarioSi" text="Sí">
+                                    <toggleGroup>
+                                        <ToggleGroup fx:id="grupoOriginario"/>
+                                    </toggleGroup>
+                                </RadioButton>
+                                <RadioButton fx:id="radioOriginarioNo" text="No" toggleGroup="$grupoOriginario"/>
+                            </HBox>
+                            
+                            <!-- Fila 4: Estado Civil -->
+                            <Label text="Estado Civil:" styleClass="label-field"
+                                   GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+                            <ComboBox fx:id="comboEstadoCivil" promptText="Seleccionar..." styleClass="combo-box"
+                                      maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+                            
+                            <!-- Fila 5: Grado de Estudios -->
+                            <Label text="Grado de Estudios:" styleClass="label-field"
+                                   GridPane.columnIndex="2" GridPane.rowIndex="4"/>
+                            <ComboBox fx:id="comboGradoEstudios" promptText="Seleccionar..." styleClass="combo-box"
+                                      maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="4"/>
+                            
+                            <!-- Fila 6: Certificado de Comunero -->
+                            <Label text="Certificado Comunero No.:" styleClass="label-field"
+                                   GridPane.columnIndex="2" GridPane.rowIndex="5"/>
+                            <TextField fx:id="txtCertificado" promptText="Número de certificado" styleClass="text-field"
+                                       GridPane.columnIndex="3" GridPane.rowIndex="5"/>
+                            
+                            <!-- Fila 7: Teléfono -->
+                            <Label text="Teléfono:" styleClass="label-field"
+                                   GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                            <TextField fx:id="txtTelefono" promptText="10 dígitos" styleClass="text-field"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+                            <!-- Fila 8: Dirección (span completo) -->
+                            <Label text="Dirección:" styleClass="label-field"
+                                   GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+                            <TextField fx:id="txtDireccion" promptText="Calle y número" styleClass="text-field"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="7"
+                                       GridPane.columnSpan="3"/>
+
+                            
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="150" prefWidth="150"/>
+                                <ColumnConstraints minWidth="200" hgrow="ALWAYS"/>
+                                <ColumnConstraints minWidth="150" prefWidth="150"/>
+                                <ColumnConstraints minWidth="200" hgrow="ALWAYS"/>
+                            </columnConstraints>
+                        </GridPane>
+                        
+                        <!-- Botones de Acción -->
+                        <HBox spacing="15" alignment="CENTER_RIGHT">
+                            <padding>
+                                <Insets top="10"/>
+                            </padding>
+                            <Button fx:id="btnGuardar" text="Registrar Habitante" 
+                                    onAction="#guardarHabitante"
+                                    styleClass="btn, btn-success"/>
+                            <Button fx:id="btnLimpiar" text="Limpiar Formulario" 
+                                    onAction="#limpiarFormulario"
+                                    styleClass="btn, btn-secondary"/>
+                        </HBox>
+                    </VBox>
+                    
+                </VBox>
+            </ScrollPane>
+        </Tab>
+        
+        <!-- ==================== TAB 2: BÚSQUEDA Y CONSULTA ==================== -->
+        <Tab text="Buscar Habitantes">
+            <VBox spacing="20" style="-fx-background-color: #F0FFF0;">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                
+                <!-- Barra de Búsqueda -->
+                <HBox styleClass="card" alignment="CENTER_LEFT" spacing="15">
+                    <Label text="Buscar:" styleClass="label-field"/>
+                    <TextField fx:id="searchField" 
+                               promptText="Nombre, CURP, División..."
+                               HBox.hgrow="ALWAYS"
+                               styleClass="text-field"/>
+                    <Button fx:id="btnBuscar" 
+                            text="Buscar" 
+                            onAction="#buscarHabitantes"
+                            styleClass="btn, btn-primary"/>
+                    <Button text="Ver Todos" 
+                            onAction="#cargarTodosHabitantes"
+                            styleClass="btn, btn-secondary"/>
+                </HBox>
+                
+                <!-- Tabla de Resultados -->
+                <VBox styleClass="card" VBox.vgrow="ALWAYS">
+                    <Label text="Resultados de Búsqueda" styleClass="card-header"/>
+                    
+                    <TableView fx:id="tablaHabitantes" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                            <TableColumn fx:id="colNombre" text="Nombre Completo" prefWidth="250"/>
+                            <TableColumn fx:id="colCurp" text="CURP" prefWidth="180"/>
+                            <TableColumn fx:id="colFechaNacimiento" text="Fecha Nac." prefWidth="120"/>
+                            <TableColumn fx:id="colDireccion" text="Dirección" prefWidth="200"/>
+                            <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="120"/>
+                        </columns>
+                    </TableView>
+                    
+                    <HBox spacing="15" alignment="CENTER" style="-fx-padding: 15px;">
+                        <Label text="Haga doble clic en una fila para ver detalles" 
+                               style="-fx-text-fill: #757575; -fx-font-style: italic;"/>
+                    </HBox>
+                </VBox>
+                
+            </VBox>
+        </Tab>
+        
+    </TabPane>
+    
+</VBox>

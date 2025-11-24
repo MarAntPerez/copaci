@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<StackPane styleClass="background"
+           xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="view.javafx.controllers.LoginController"
+           style="-fx-background-image: url('/images/image.jpg'); -fx-background-size: cover;">
+    <VBox alignment="CENTER" spacing="30" maxWidth="450" maxHeight="600"
+          style="-fx-background-color: rgba(40,130,81,0.7); -fx-background-radius: 20;">
+        <padding>
+            <Insets top="40" right="40" bottom="40" left="40"/>
+        </padding>
+        <VBox styleClass="card" spacing="25" alignment="CENTER"
+              style="-fx-background-color: #fff; -fx-background-radius: 18; -fx-effect: dropshadow(gaussian, #00000044, 9, 0, 0, 3);">
+            <padding>
+                <Insets top="40" right="40" bottom="40" left="40"/>
+            </padding>
+            <VBox alignment="CENTER" spacing="10">
+                <Text text="COPACI" styleClass="sidebar-title"
+                      style="-fx-fill: #228B22; -fx-font-size: 28px;"/>
+                <Text text="Consejo de Participación Ciudadana"
+                      styleClass="sidebar-subtitle"
+                      style="-fx-fill: #757575; -fx-font-size: 14px;"/>
+            </VBox>
+            <Separator/>
+            <VBox spacing="20">
+                <VBox spacing="8">
+                    <Label text="Usuario:" styleClass="label-field"/>
+                    <TextField fx:id="usernameField"
+                               promptText="Ingrese su usuario"
+                               styleClass="text-field"/>
+                </VBox>
+                <!-- Intercambio entre PasswordField y TextField -->
+                <VBox spacing="8">
+                    <Label text="Contraseña:" styleClass="label-field"/>
+                    <StackPane>
+                        <PasswordField fx:id="passwordField"
+                                       promptText="Ingrese su contraseña"
+                                       styleClass="text-field"
+                                       visible="true"/>
+                        <TextField fx:id="showPasswordField"
+                                   promptText="Ingrese su contraseña"
+                                   styleClass="text-field"
+                                   visible="false"/>
+                    </StackPane>
+                    <CheckBox fx:id="togglePassword" text="Ver contraseña"/>
+                </VBox>
+                <Label fx:id="errorLabel"
+                       styleClass="label-field"
+                       style="-fx-text-fill: #F44336; -fx-font-weight: bold;"
+                       wrapText="true"
+                       visible="false"/>
+                <Button fx:id="loginButton"
+                        text="INICIAR SESIÓN"
+                        onAction="#handleLogin"
+                        styleClass="btn, btn-primary"
+                        maxWidth="Infinity"
+                        prefHeight="45"
+                        style="-fx-font-size: 16px;"/>
+            </VBox>
+            <VBox alignment="CENTER" spacing="5">
+                <Separator/>
+                <Label text="© 2025 COPACI Amigos del bosque ft. Lu"
+                       style="-fx-text-fill: #BDBDBD; -fx-font-size: 11px;"/>
+            </VBox>
+        </VBox>
+    </VBox>
+</StackPane>
+

@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="view.javafx.controllers.MainViewController"
+            styleClass="main-container">
+    
+    <!-- SIDEBAR IZQUIERDO -->
+    <left>
+        <VBox fx:id="sidebar" styleClass="sidebar" prefWidth="280" minWidth="280">
+            
+            <!-- Header del Sidebar -->
+            <VBox styleClass="sidebar-header" spacing="5">
+                <Label text="COPACI" styleClass="sidebar-title"/>
+                <Label text="Amalaya" styleClass="sidebar-subtitle"/>
+            </VBox>
+            
+            <!-- Menú de Navegación -->
+            <VBox spacing="5" VBox.vgrow="ALWAYS">
+                <padding>
+                    <Insets top="20" right="0" bottom="20" left="0"/>
+                </padding>
+                
+                <!-- Habitantes -->
+                <Button fx:id="btnHabitantes" 
+                       text="Habitantes"
+                       onAction="#loadHabitantesView"
+                       styleClass="menu-item"
+                       maxWidth="Infinity"
+                       alignment="CENTER_LEFT">
+                    <graphic>
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <FontIcon iconLiteral="mdi2a-account-multiple" 
+                                     iconSize="20" 
+                                     styleClass="menu-item-icon"/>
+                            <Label text="Habitantes" styleClass="menu-item-text"/>
+                        </HBox>
+                    </graphic>
+                </Button>
+                
+                <!-- Cooperaciones -->
+                <Button fx:id="btnCooperaciones"
+                       text="Cooperaciones"
+                       onAction="#loadCooperacionesView"
+                       styleClass="menu-item"
+                       maxWidth="Infinity"
+                       alignment="CENTER_LEFT">
+                    <graphic>
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <FontIcon iconLiteral="mdi2c-cash-multiple" 
+                                     iconSize="20" 
+                                     styleClass="menu-item-icon"/>
+                            <Label text="Cooperaciones" styleClass="menu-item-text"/>
+                        </HBox>
+                    </graphic>
+                </Button>
+                
+                <!-- Faenas -->
+                <Button fx:id="btnFaenas"
+                       text="Faenas"
+                       onAction="#loadFaenasView"
+                       styleClass="menu-item"
+                       maxWidth="Infinity"
+                       alignment="CENTER_LEFT">
+                    <graphic>
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <FontIcon iconLiteral="mdi2s-shovel" 
+                                     iconSize="20" 
+                                     styleClass="menu-item-icon"/>
+                            <Label text="Faenas" styleClass="menu-item-text"/>
+                        </HBox>
+                    </graphic>
+                </Button>
+                
+                <!-- Donaciones -->
+                <Button fx:id="btnDonaciones"
+                       text="Donaciones"
+                       onAction="#loadDonacionesView"
+                       styleClass="menu-item"
+                       maxWidth="Infinity"
+                       alignment="CENTER_LEFT">
+                    <graphic>
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <FontIcon iconLiteral="mdi2h-hand-heart" 
+                                     iconSize="20" 
+                                     styleClass="menu-item-icon"/>
+                            <Label text="Donaciones" styleClass="menu-item-text"/>
+                        </HBox>
+                    </graphic>
+                </Button>
+                
+                <!-- Consulta -->
+                <Button fx:id="btnConsulta"
+                       text="Consulta"
+                       onAction="#loadConsultaView"
+                       styleClass="menu-item"
+                       maxWidth="Infinity"
+                       alignment="CENTER_LEFT">
+                    <graphic>
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <FontIcon iconLiteral="mdi2f-file-document-multiple" 
+                                     iconSize="20" 
+                                     styleClass="menu-item-icon"/>
+                            <Label text="Consulta Expedientes" styleClass="menu-item-text"/>
+                        </HBox>
+                    </graphic>
+                </Button>
+                
+                <!-- Espaciador -->
+                <Region VBox.vgrow="ALWAYS"/>
+                
+                <!-- Separador -->
+                <Separator style="-fx-background-color: rgba(255,255,255,0.2);"/>
+                
+                <!-- Cerrar Sesión -->
+                <Button fx:id="btnCerrarSesion"
+                       text="Cerrar Sesión"
+                       onAction="#cerrarSesion"
+                       styleClass="menu-item"
+                       maxWidth="Infinity"
+                       alignment="CENTER_LEFT">
+                    <graphic>
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <FontIcon iconLiteral="mdi2l-logout" 
+                                     iconSize="20" 
+                                     styleClass="menu-item-icon"/>
+                            <Label text="Cerrar Sesión" styleClass="menu-item-text"/>
+                        </HBox>
+                    </graphic>
+                </Button>
+                
+            </VBox>
+            
+        </VBox>
+    </left>
+    
+    <!-- CONTENIDO PRINCIPAL -->
+    <center>
+        <VBox>
+            
+            <!-- Barra Superior -->
+            <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="20">
+                <Label fx:id="titleLabel" 
+                       text="Gestión de Habitantes" 
+                       styleClass="top-bar-title"
+                       HBox.hgrow="ALWAYS"/>
+                
+                <Region HBox.hgrow="ALWAYS"/>
+                
+                <HBox alignment="CENTER_RIGHT" spacing="15">
+                    <FontIcon iconLiteral="fas-user-circle" 
+                             iconSize="24" 
+                             style="-fx-icon-color: #757575;"/>
+                    <Label fx:id="usernameLabel" 
+                           text="Usuario: Admin" 
+                           styleClass="user-info"/>
+                </HBox>
+            </HBox>
+            
+            <!-- Área de Contenido Dinámico -->
+            <StackPane fx:id="contentArea" VBox.vgrow="ALWAYS">
+                <padding>
+                    <Insets top="30" right="30" bottom="30" left="30"/>
+                </padding>
+            </StackPane>
+            
+        </VBox>
+    </center>
+    
+</BorderPane>

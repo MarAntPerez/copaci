@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="view.javafx.controllers.FaenasViewController"
+            styleClass="main-container"
+            prefHeight="900" prefWidth="1400">
+    
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #F0FFF0; -fx-padding: 15;">
+            <Label text="Gestión de Faenas" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #006400;"/>
+            <Label text="Registre y consulte las faenas mensuales de los habitantes" style="-fx-font-size: 13; -fx-text-fill: #666;"/>
+        </VBox>
+    </top>
+    
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: #F0FFF0; -fx-background: #F0FFF0;">
+            <VBox spacing="15" style="-fx-background-color: #F0FFF0; -fx-padding: 15;">
+                
+                <!-- BÚSQUEDA DE HABITANTE - AMPLIADA -->
+                <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #228B22; -fx-border-width: 2; -fx-border-radius: 5; -fx-background-radius: 5;">
+                    <Label text="Seleccionar Habitante" style="-fx-font-weight: bold; -fx-font-size: 15; -fx-text-fill: #006400;"/>
+                    <HBox spacing="10">
+                        <TextField fx:id="searchField" promptText="Buscar por nombre o CURP..." HBox.hgrow="ALWAYS" 
+                                   style="-fx-font-size: 13; -fx-pref-height: 35;"/>
+                        <Button fx:id="btnBuscar" text="🔍 Buscar" onAction="#buscarHabitantes" 
+                                style="-fx-font-size: 13; -fx-pref-height: 35; -fx-pref-width: 100;"/>
+                    </HBox>
+                    
+                    <!-- TABLA AMPLIADA -->
+                    <TableView fx:id="tablaHabitantes" prefHeight="250" style="-fx-font-size: 13;">
+                        <columns>
+                            <TableColumn fx:id="colId" text="ID" prefWidth="60" style="-fx-alignment: CENTER;"/>
+                            <TableColumn fx:id="colNombre" text="Nombre Completo" prefWidth="350"/>
+                            <TableColumn fx:id="colCurp" text="CURP" prefWidth="180"/>
+                            <TableColumn fx:id="colEdad" text="Edad" prefWidth="70" style="-fx-alignment: CENTER;"/>
+                        </columns>
+                    </TableView>
+                    
+                    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 5 0 0 0;">
+                        <Label text="Seleccionado:" style="-fx-font-weight: bold; -fx-font-size: 13;"/>
+                        <Label fx:id="lblSeleccionado" text="Ninguno" style="-fx-text-fill: #666; -fx-font-size: 13;"/>
+                    </HBox>
+                </VBox>
+                
+                <!-- ESTADÍSTICAS -->
+                <HBox spacing="15" style="-fx-background-color: white; -fx-padding: 20; -fx-border-color: #228B22; -fx-border-width: 2; -fx-border-radius: 5; -fx-background-radius: 5;">
+                    <VBox spacing="5" HBox.hgrow="ALWAYS" alignment="CENTER" style="-fx-padding: 10; -fx-background-color: #E8F5E9; -fx-border-radius: 5; -fx-background-radius: 5;">
+                        <Label text="Esperadas" style="-fx-font-size: 13; -fx-text-fill: #666; -fx-font-weight: bold;"/>
+                        <Label fx:id="lblFaenasEsperadas" text="--" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: #006400;"/>
+                    </VBox>
+                    <VBox spacing="5" HBox.hgrow="ALWAYS" alignment="CENTER" style="-fx-padding: 10; -fx-background-color: #E8F5E9; -fx-border-radius: 5; -fx-background-radius: 5;">
+                        <Label text="Realizadas" style="-fx-font-size: 13; -fx-text-fill: #666; -fx-font-weight: bold;"/>
+                        <Label fx:id="lblFaenasRealizadas" text="--" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: #228B22;"/>
+                    </VBox>
+                    <VBox spacing="5" HBox.hgrow="ALWAYS" alignment="CENTER" style="-fx-padding: 10; -fx-background-color: #FFEBEE; -fx-border-radius: 5; -fx-background-radius: 5;">
+                        <Label text="Pendientes" style="-fx-font-size: 13; -fx-text-fill: #666; -fx-font-weight: bold;"/>
+                        <Label fx:id="lblFaenasPendientes" text="--" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: #C80000;"/>
+                    </VBox>
+                    <VBox spacing="5" HBox.hgrow="ALWAYS" alignment="CENTER" style="-fx-padding: 10; -fx-background-color: #E3F2FD; -fx-border-radius: 5; -fx-background-radius: 5;">
+                        <Label text="Porcentaje" style="-fx-font-size: 13; -fx-text-fill: #666; -fx-font-weight: bold;"/>
+                        <Label fx:id="lblPorcentaje" text="--" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: #1976D2;"/>
+                    </VBox>
+                </HBox>
+                
+                <Label fx:id="lblEstadoGeneral" text="Seleccione un habitante" 
+                       style="-fx-font-size: 15; -fx-font-weight: bold; -fx-text-fill: #006400; -fx-padding: 10; -fx-background-color: #FFF9E6; -fx-border-color: #FFD700; -fx-border-width: 2; -fx-border-radius: 5; -fx-background-radius: 5;"/>
+                
+                <!-- PANEL PRINCIPAL -->
+                <HBox spacing="15">
+                    
+                    <!-- TABLA DE MESES - AMPLIADA -->
+                    <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #228B22; -fx-border-width: 2; -fx-border-radius: 5; -fx-background-radius: 5;" HBox.hgrow="ALWAYS" prefWidth="700">
+                        <Label text="📅 Detalle por Mes" style="-fx-font-weight: bold; -fx-font-size: 15; -fx-text-fill: #006400;"/>
+                        <TableView fx:id="tablaMeses" prefHeight="450" style="-fx-font-size: 12;">
+                            <columns>
+                                <TableColumn fx:id="colAnio" text="Año" prefWidth="70" style="-fx-alignment: CENTER;"/>
+                                <TableColumn fx:id="colMes" text="Mes" prefWidth="100"/>
+                                <TableColumn fx:id="colEstado" text="Estado" prefWidth="120"/>
+                                <TableColumn fx:id="colTipo" text="Tipo Participación" prefWidth="150"/>
+                                <TableColumn fx:id="colDetalle" text="Detalle" prefWidth="220"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                    
+                    <!-- FORMULARIO -->
+                    <VBox spacing="12" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #228B22; -fx-border-width: 2; -fx-border-radius: 5; -fx-background-radius: 5;" prefWidth="400">
+                        <Label text="📝 Registrar Faena" style="-fx-font-weight: bold; -fx-font-size: 15; -fx-text-fill: #006400;"/>
+                        
+                        <Separator/>
+                        
+                        <VBox spacing="5">
+                            <Label text="Nombre de la Faena:" style="-fx-font-weight: bold; -fx-font-size: 13;"/>
+                            <TextField fx:id="nombreFaenaField" promptText="Ej: Limpieza de parque" style="-fx-font-size: 12; -fx-pref-height: 32;"/>
+                        </VBox>
+                        
+                        <VBox spacing="5">
+                            <Label text="Descripción:" style="-fx-font-weight: bold; -fx-font-size: 13;"/>
+                            <TextArea fx:id="descripcionArea" promptText="Detalles de la faena..." prefHeight="70" wrapText="true" style="-fx-font-size: 12;"/>
+                        </VBox>
+                        
+                        <Separator/>
+                        
+                        <VBox spacing="5">
+                            <Label text="Tipo de Participación:" style="-fx-font-weight: bold; -fx-font-size: 13;"/>
+                            <VBox spacing="8">
+                                <RadioButton fx:id="horasRadio" text="💼 Horas Trabajadas" style="-fx-font-size: 12;"/>
+                                <RadioButton fx:id="cuotaRadio" text="💰 Cuota en Efectivo ($100 mínimo)" style="-fx-font-size: 12;"/>
+                            </VBox>
+                        </VBox>
+                        
+                        <Separator/>
+                        
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Horas:" minWidth="90" style="-fx-font-weight: bold; -fx-font-size: 13;"/>
+                            <Spinner fx:id="horasSpinner" prefWidth="120" disable="true" style="-fx-font-size: 12;"/>
+                        </HBox>
+                        
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Cuota ($):" minWidth="90" style="-fx-font-weight: bold; -fx-font-size: 13;"/>
+                            <TextField fx:id="cuotaField" promptText="100" prefWidth="120" disable="true" style="-fx-font-size: 12; -fx-pref-height: 32;"/>
+                        </HBox>
+                        
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Cantidad:" minWidth="90" style="-fx-font-weight: bold; -fx-font-size: 13;"/>
+                            <Spinner fx:id="cantidadSpinner" prefWidth="120" editable="true" style="-fx-font-size: 12;"/>
+                        </HBox>
+                        
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Fecha:" minWidth="90" style="-fx-font-weight: bold; -fx-font-size: 13;"/>
+                            <DatePicker fx:id="fechaPicker" prefWidth="200" style="-fx-font-size: 12;"/>
+                        </HBox>
+                        
+                        <Separator/>
+                        
+                        <TextArea fx:id="infoMesesArea" editable="false" prefHeight="120" wrapText="true" 
+                                 style="-fx-background-color: #FFF9E6; -fx-border-color: #FFD700; -fx-border-width: 2; -fx-font-size: 11; -fx-font-family: monospace;"/>
+                        
+                        <VBox spacing="10" style="-fx-padding: 10 0 0 0;">
+                            <Button fx:id="btnRegistrar" text="✅ Registrar Faena(s)" onAction="#registrarFaenas" maxWidth="Infinity" disable="true" 
+                                    style="-fx-font-size: 13; -fx-pref-height: 40; -fx-font-weight: bold; -fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+                            <Button fx:id="btnPagarTodas" text="💵 Pagar Todas las Pendientes" onAction="#pagarTodas" maxWidth="Infinity" disable="true" 
+                                    style="-fx-font-size: 13; -fx-pref-height: 40; -fx-font-weight: bold; -fx-background-color: #FF9800; -fx-text-fill: white;"/>
+                        </VBox>
+                    </VBox>
+                </HBox>
+                
+                <!-- Espaciado final para mejor scroll -->
+                <VBox prefHeight="20"/>
+                
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
